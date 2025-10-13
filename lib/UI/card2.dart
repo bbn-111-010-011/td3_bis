@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
-import 'models/task.dart';
+import '../models/task.dart';
 
 class Ecran2 extends StatefulWidget {
   @override
@@ -18,7 +18,7 @@ class _Ecran2State extends State<Ecran2> {
     _tasksFuture = loadTasks();
   }
 
-Future<List<Task>> loadTasks() async {
+  Future<List<Task>> loadTasks() async {
     // Lire le fichier
     final String jsonString = await rootBundle.loadString('assets/tasks.json');
 
@@ -31,7 +31,6 @@ Future<List<Task>> loadTasks() async {
     // Transformer chaque élément en Task
     return tasksList.map((e) => Task.fromJson(e)).toList();
   }
-
 
   @override
   Widget build(BuildContext context) {
