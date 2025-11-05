@@ -38,20 +38,33 @@ class Task {
     return tasks;
   }
 
-  factory Task.fromJson(Map<String, dynamic> json) {
-    final tags =
-        (json['tags'] as List?)?.map((e) => e.toString()).toList() ?? [];
+  // Méthode statique pour créer une tâche à partir d'un JSON
+  static Task fromJson(Map<String, dynamic> json) {
+    final tags = (json['tags'] as List?)?.map((e) => e.toString()).toList() ?? [];
 
     return Task(
-      id: json['id'],
-      title: json['title'],
+      id: json['id'] ?? 0,
+      title: json['title'] ?? '',
       tags: tags,
-      nbhours: json['nbhours'],
-      difficulty: json['difficulty'],
-      description: json['description'],
+      nbhours: json['nbhours'] ?? 0,
+      difficulty: json['difficulty'] ?? 1,
+      description: json['description'] ?? '',
       color: json['color'] != null
           ? Color(int.parse(json['color'], radix: 16))
           : Colors.greenAccent,
     );
+  }
+
+  // (Optionnel) Conversion inverse vers JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'tags': tags,
+      'nbhours': nbhours,
+      'difficulty': difficulty,
+      'description': description,
+      'color': color.value.toRadixString(16),
+    };
   }
 }
