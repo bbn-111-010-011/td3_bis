@@ -11,7 +11,7 @@ class Ecran2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ecran 2 – API Locale')),
+      appBar: AppBar(title: const Text('API Locale')),
       body: FutureBuilder<List<Task>>(
         future: myAPI.getTasks(),
         builder: (context, snapshot) {
