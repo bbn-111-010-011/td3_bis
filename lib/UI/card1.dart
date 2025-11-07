@@ -9,35 +9,40 @@ class Ecran1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: myTasks.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Card(
-          color: Colors.white,
-          elevation: 7,
-          margin: const EdgeInsets.all(10),
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundColor: Colors.lightBlue,
-              child: Text(myTasks[index].id.toString()),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('LISTE STATISTIQUE'),  // <-- Le titre que tu souhaites
+      ),
+      body: ListView.builder(
+        itemCount: myTasks.length,
+        itemBuilder: (BuildContext context, int index) {
+          final task = myTasks[index];
+          return Card(
+            color: Colors.white,
+            elevation: 7,
+            margin: const EdgeInsets.all(10),
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: Colors.lightBlue,
+                child: Text(task.id.toString()),
+              ),
+              title: Text(task.title),
+              subtitle: Text(task.tags.join(" ")),
+              trailing: IconButton(
+                icon: const Icon(Icons.edit),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Detail(task: task),
+                    ),
+                  );
+                },
+              ),
             ),
-            title: Text(myTasks[index].title),
-            subtitle: Text(myTasks[index].tags.join(" ")),
-            trailing: IconButton(
-              icon: const Icon(Icons.edit),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) 
-                    => Detail(task: myTasks[index]),
-                  ),
-                );
-              },
-            ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

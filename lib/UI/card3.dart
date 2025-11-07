@@ -34,7 +34,6 @@ class _Ecran3State extends State<Ecran3> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.lightGreenAccent,
       appBar: AppBar(title: const Text('Ecran 3 – API REST')),
       body: FutureBuilder<List<dynamic>>(
         future: _futurePosts,
