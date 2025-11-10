@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:td2_app/UI/ecran_settings';
 import '../UI/card1.dart';
 import '../UI/card2.dart';
 import '../UI/card3.dart';
@@ -11,7 +12,12 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   int _selectedIndex = 0;
 
-  static List<Widget> pages = <Widget>[Ecran1(), Ecran2(), Ecran3()];
+  static List<Widget> pages = <Widget>[
+    Ecran1(),
+    Ecran2(),
+    Ecran3(),
+    EcranSettings(),
+  ];
 
   void _onItemTapped(int index) {
     setState(() {
